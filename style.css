@@ -1,0 +1,650 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #d9b765;
+  --gold-light: #f8e8b4;
+  --gold-dark: #8e6b2b;
+  --black: #050505;
+  --muted: #b8ad97;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #f8f3e8;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(160, 119, 38, 0.13), transparent 42%),
+    #050505;
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 8% 55%, rgba(205, 164, 76, 0.08), transparent 24%),
+    radial-gradient(circle at 92% 35%, rgba(205, 164, 76, 0.07), transparent 24%);
+  z-index: -1;
+}
+
+.page-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.topbar {
+  height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(217, 183, 101, 0.18);
+  letter-spacing: 0.16em;
+  font-size: 11px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.brand-mark {
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.topbar-year {
+  color: #a89b80;
+}
+
+.topbar-year b {
+  color: var(--gold);
+  margin-left: 5px;
+}
+
+.hero {
+  position: relative;
+  min-height: 650px;
+  margin: 24px 0 70px;
+  overflow: hidden;
+  border: 1px solid rgba(217, 183, 101, 0.28);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background: #050505;
+}
+
+.hero-image,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-image {
+  background-image: url("assets/images/new-year-2027.webp");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.76;
+  transform: scale(1.015);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.4) 37%, #050505 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 50%, rgba(0, 0, 0, 0.28));
+}
+
+.hero-content {
+  width: min(760px, calc(100% - 36px));
+  text-align: center;
+  padding: 210px 0 55px;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+}
+
+h1, h2, .card-year, .card-signature {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+h1 {
+  margin: 0;
+  color: #fff2c8;
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 0.88;
+  letter-spacing: 0.035em;
+  text-shadow: 0 3px 24px rgba(230, 188, 91, 0.34);
+}
+
+h1 span {
+  color: var(--gold);
+}
+
+.hero-copy {
+  color: #e0d5bd;
+  margin: 24px auto 28px;
+  max-width: 510px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.name-form {
+  width: min(580px, 100%);
+  margin: 0 auto;
+  text-align: left;
+}
+
+.name-form label {
+  display: block;
+  color: var(--gold-light);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin: 0 0 9px 3px;
+  text-transform: uppercase;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  padding: 7px;
+  border: 1px solid rgba(217, 183, 101, 0.55);
+  background: rgba(5, 5, 5, 0.82);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.input-row input {
+  min-width: 0;
+  flex: 1;
+  color: #fff7e4;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+.input-row input::placeholder {
+  color: #8d846f;
+}
+
+.gold-button,
+.outline-button {
+  border-radius: 7px;
+  padding: 14px 19px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.gold-button {
+  border: 1px solid #f3d78e;
+  color: #171006;
+  background: linear-gradient(135deg, #f8e7b0, #c49a45 55%, #f2d88f);
+  box-shadow: 0 5px 22px rgba(198, 153, 63, 0.2);
+}
+
+.gold-button:hover,
+.outline-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(198, 153, 63, 0.2);
+}
+
+.gold-button span,
+.outline-button span {
+  margin-left: 7px;
+  font-size: 14px;
+}
+
+.micro-copy {
+  color: #9c927e;
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  margin-top: 17px;
+}
+
+.form-error {
+  min-height: 16px;
+  margin: 8px 3px 0;
+  color: #ffb4a9;
+  font-size: 11px;
+}
+
+.result-section {
+  padding: 10px 0 75px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  color: var(--gold-light);
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 0 0 8px;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 28px;
+}
+
+.greeting-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(680px, 100%);
+  min-height: 520px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #f9edc9;
+  border: 1px solid #9d7938;
+  background:
+    radial-gradient(ellipse at 50% 5%, rgba(202, 160, 69, 0.25), transparent 43%),
+    radial-gradient(circle at 10% 90%, rgba(185, 137, 42, 0.12), transparent 25%),
+    linear-gradient(145deg, #17130b, #030303 58%, #171108);
+  box-shadow: 0 18px 65px rgba(0, 0, 0, 0.55), 0 0 35px rgba(199, 157, 65, 0.1);
+}
+
+.card-border {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(222, 187, 108, 0.42);
+  pointer-events: none;
+}
+
+.card-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle, rgba(255, 225, 147, 0.9) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(207, 164, 74, 0.75) 1px, transparent 2px);
+  background-size: 47px 53px, 73px 67px;
+  background-position: 3px 7px, 19px 26px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px 22px 42px;
+}
+
+.card-kicker,
+.card-happy,
+.card-signoff {
+  letter-spacing: 0.3em;
+  font-size: 9px;
+  color: #d8bd7d;
+  font-weight: 600;
+}
+
+.card-firework {
+  color: #f4d88e;
+  font-size: 30px;
+  letter-spacing: 0.5em;
+  margin: 18px 0 0;
+  text-shadow: 0 0 20px rgba(243, 207, 119, 0.8);
+}
+
+.card-year {
+  margin: -3px 0 -8px;
+  font-size: clamp(82px, 16vw, 130px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fff4ca 5%, #d9b45e 48%, #8b6425 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(214, 171, 76, 0.22));
+}
+
+.card-happy {
+  font-size: 11px;
+  letter-spacing: 0.42em;
+}
+
+.gold-line {
+  width: 80px;
+  height: 1px;
+  margin: 25px auto;
+  background: linear-gradient(90deg, transparent, #e7c575, transparent);
+}
+
+.dear {
+  color: #e7d3a3;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+  margin: 0 0 12px;
+}
+
+.dear span {
+  color: #f6d987;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.wish-message {
+  max-width: 440px;
+  margin: 0 auto 12px;
+  color: #e9dfc9;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.wish-message-small {
+  font-size: 18px;
+}
+
+.card-signoff {
+  margin: 26px 0 5px;
+}
+
+.card-signature {
+  color: #f1d58f;
+  font-size: 23px;
+  font-style: italic;
+  margin: 0;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.outline-button {
+  color: var(--gold-light);
+  background: transparent;
+  border: 1px solid rgba(217, 183, 101, 0.7);
+}
+
+.text-button {
+  color: #bfa66e;
+  background: transparent;
+  border: 0;
+  padding: 12px;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.action-status {
+  min-height: 18px;
+  color: #d9bd7a;
+  font-size: 11px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid rgba(217, 183, 101, 0.18);
+  padding: 23px 0 28px;
+  color: #82765e;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+}
+
+.heart {
+  color: #d9b765;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 620px) {
+  .page-shell {
+    width: min(100% - 22px, 1180px);
+  }
+
+  .topbar {
+    height: 62px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 620px;
+    margin-top: 12px;
+    border-radius: 13px;
+  }
+
+  .hero-image {
+    background-position: center top;
+    background-size: auto 420px;
+    background-repeat: no-repeat;
+    opacity: 0.82;
+  }
+
+  .hero-shade {
+    background: linear-gradient(180deg, rgba(0,0,0,0.05), #050505 55%);
+  }
+
+  .hero-content {
+    padding: 210px 0 40px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.22em;
+  }
+
+  .hero-copy {
+    font-size: 11px;
+  }
+
+  .input-row {
+    flex-direction: column;
+    padding: 9px;
+  }
+
+  .input-row input {
+    min-height: 43px;
+  }
+
+  .gold-button,
+  .outline-button {
+    width: 100%;
+  }
+
+  .greeting-card {
+    min-height: 490px;
+  }
+
+  .card-content {
+    padding: 42px 18px 35px;
+  }
+
+  .wish-message {
+    font-size: 18px;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-firework {
+    animation: shimmer 2.8s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.75; transform: scale(0.98); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+}
+
+/* Reference inspired black and gold New Year card */
+.greeting-card {
+  width: min(100%, 1050px);
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgba(213, 174, 89, .24);
+  border-radius: 18px;
+  overflow: hidden;
+  color: #f8edcf;
+  background: #050505;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .62);
+}
+.card-banner {
+  min-height: 365px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #030303;
+}
+.card-banner-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 72% 50%, rgba(239, 167, 34, .13), transparent 33%),
+    radial-gradient(ellipse at 87% 55%, rgba(255, 197, 58, .08), transparent 38%),
+    repeating-linear-gradient(0deg, transparent 0 72px, rgba(232, 165, 49, .5) 74px, transparent 79px, transparent 120px);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+}
+.card-banner-art::before,
+.card-banner-art::after,
+.card-burst {
+  content: "";
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff7d1 0 1.2%, #ffd66e 1.8% 2.8%, transparent 4%),
+    repeating-conic-gradient(from 0deg, transparent 0deg 2deg, rgba(255, 210, 105, .98) 2.3deg 2.8deg, transparent 3.1deg 8deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0 2%, transparent 3%, #000 5% 47%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 0 2%, transparent 3%, #000 5% 47%, transparent 70%);
+  filter: drop-shadow(0 0 7px rgba(255, 191, 65, .72));
+}
+.card-banner-art::before { width: 230px; left: 47%; top: 1%; }
+.card-banner-art::after { width: 155px; left: 69%; top: 31%; }
+.burst-one { width: 205px; left: 60%; top: 23%; }
+.burst-two { width: 145px; left: 43%; top: 43%; }
+.burst-three { width: 175px; left: 79%; top: 39%; }
+.burst-four { width: 115px; left: 54%; top: 5%; }
+.burst-five { width: 130px; left: 89%; top: 6%; }
+.card-banner-copy {
+  position: relative;
+  width: 48%;
+  padding: 24px 0 24px clamp(32px, 8vw, 92px);
+  text-align: left;
+}
+.card-banner .card-year {
+  margin: 0;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(96px, 14vw, 174px);
+  font-weight: 300;
+  line-height: .86;
+  letter-spacing: -.075em;
+  background: linear-gradient(110deg, #a86b19, #ffe18a 52%, #c68b2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 15px rgba(233, 171, 58, .2));
+}
+.card-banner .card-happy {
+  margin: 12px 0 0 5px;
+  color: #dfa83d;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-size: clamp(13px, 2vw, 23px);
+  font-weight: 500;
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+.card-message {
+  padding: 32px 25px 38px;
+  border-top: 1px solid rgba(222, 177, 81, .2);
+  background: radial-gradient(ellipse at 50% 0%, rgba(163, 115, 34, .12), transparent 65%), #080807;
+}
+.card-message .card-kicker { margin: 0 0 12px; color: #caa65a; }
+.card-message .dear { margin-bottom: 9px; color: #f0dfb6; font-size: clamp(27px, 4vw, 35px); }
+.card-message .wish-message { max-width: 700px; color: #ddd3c0; font-size: clamp(18px, 2.2vw, 22px); }
+.card-message .wish-message-small { margin-top: 12px; font-size: clamp(17px, 2vw, 20px); }
+.message-divider { width: min(270px, 65%); margin: 22px auto 16px; color: #d3a54b; font-size: 12px; line-height: 1; }
+.message-divider::before, .message-divider::after { content: ""; display: inline-block; width: calc(50% - 15px); height: 1px; vertical-align: middle; background: linear-gradient(90deg, transparent, rgba(213, 174, 89, .7)); }
+.message-divider::after { transform: scaleX(-1); }
+.message-divider span { padding: 0 8px; }
+.card-message .card-signoff { margin: 0 0 5px; color: #caa65a; }
+.card-message .card-signature { color: #edca76; font-size: clamp(21px, 3vw, 26px); }
+@media (max-width: 620px) {
+  .card-banner { min-height: 265px; }
+  .card-banner-copy { width: 68%; padding-left: 25px; }
+  .card-banner .card-year { font-size: clamp(88px, 24vw, 132px); }
+  .card-banner .card-happy { font-size: clamp(12px, 3.4vw, 17px); }
+  .card-banner-art::before { left: 50%; width: 170px; }
+  .burst-one { left: 64%; width: 145px; }
+  .burst-two { left: 43%; width: 120px; }
+  .burst-three { left: 83%; width: 130px; }
+  .burst-four, .burst-five { width: 95px; }
+  .card-message { padding: 27px 16px 30px; }
+}
+/* Use the project's photographic fireworks artwork in the card banner. */
+.card-banner-art {
+  z-index: -2;
+  inset: 0;
+  background-image: url("assets/images/new-year-2027.webp");
+  background-size: 100% auto;
+  background-position: center top;
+  background-repeat: no-repeat;
+  opacity: .96;
+  mask-image: none;
+}
+.card-banner-art::before,
+.card-banner-art::after,
+.card-banner .card-burst {
+  display: none;
+}
+.card-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #030303 0%, rgba(3, 3, 3, .9) 27%, rgba(3, 3, 3, .25) 48%, transparent 72%), linear-gradient(0deg, rgba(3, 3, 3, .24), transparent 45%);
+}
+@media (max-width: 620px) {
+  .card-banner-art {
+    background-size: auto 520px;
+    background-position: right top;
+  }
+}

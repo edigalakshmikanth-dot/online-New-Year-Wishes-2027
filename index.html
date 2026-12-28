@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="description" content="Create and share your personalized New Year 2027 greeting card." />
+  <title>New Year Wishes 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="New Year Wishes home">
+        <span class="brand-mark">✦</span>
+        <span>GOLDEN MOMENTS</span>
+      </a>
+      <span class="topbar-year">NEW YEAR <b>2027</b></span>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Golden New Year 2027 fireworks"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">A NEW BEGINNING · A NEW CHAPTER</p>
+        <h1 id="hero-title">HAPPY NEW<br><span>YEAR 2027</span></h1>
+        <p class="hero-copy">Make this New Year memorable with a wish made just for you.</p>
+
+        <form id="name-form" class="name-form">
+          <label for="visitor-name">Your name</label>
+          <div class="input-row">
+            <input
+              id="visitor-name"
+              name="visitorName"
+              type="text"
+              maxlength="32"
+              placeholder="Enter your name"
+              autocomplete="name"
+              required
+            />
+            <button type="submit" class="gold-button">Create my wish <span>↗</span></button>
+          </div>
+          <p id="form-error" class="form-error" aria-live="polite"></p>
+        </form>
+        <p class="micro-copy">A little sparkle, a personal wish, and a fresh start.</p>
+      </div>
+    </section>
+
+    <section id="result-section" class="result-section" hidden aria-live="polite">
+      <div class="section-heading">
+        <p class="eyebrow">MADE ESPECIALLY FOR YOU</p>
+        <h2>Your New Year greeting</h2>
+        <p>Your name is now part of your own golden New Year card.</p>
+      </div>
+
+      <article id="greeting-card" class="greeting-card">
+        <div class="card-banner">
+          <div class="card-banner-art" aria-hidden="true">
+            <span class="card-burst burst-one"></span>
+            <span class="card-burst burst-two"></span>
+            <span class="card-burst burst-three"></span>
+            <span class="card-burst burst-four"></span>
+            <span class="card-burst burst-five"></span>
+          </div>
+          <div class="card-banner-copy">
+            <p class="card-year">2027</p>
+            <p class="card-happy">HAPPY NEW YEAR</p>
+          </div>
+        </div>
+        <div class="card-message">
+          <p class="card-kicker">A TOAST TO NEW BEGINNINGS</p>
+          <p class="dear">Dear <span id="card-name">Friend</span>,</p>
+          <p class="wish-message">May this New Year bring you endless happiness, success, good health, exciting opportunities and beautiful memories.</p>
+          <p class="wish-message wish-message-small">May all your dreams come true!</p>
+          <div class="message-divider" aria-hidden="true"><span>✦</span></div>
+          <p class="card-signoff">WITH BEST WISHES</p>
+          <p class="card-signature">A wonderful 2027 awaits</p>
+        </div>
+      </article>
+
+      <div class="card-actions">
+        <button id="download-button" class="gold-button" type="button">Download card <span>↓</span></button>
+        <button id="another-button" class="text-button" type="button">Create another card</button>
+      </div>
+      <p id="action-status" class="action-status" aria-live="polite"></p>
+    </section>
+
+    <footer class="footer">
+      <span>MADE WITH <span class="heart">♥</span> FOR NEW YEAR 2027</span>
+      <span>NEW YEAR · NEW DREAMS · NEW MEMORIES</span>
+    </footer>
+  </main>
+
+  <!-- Used only when downloading the greeting card as a PNG image. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
